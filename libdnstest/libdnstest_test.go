@@ -13,8 +13,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/libdns/akamai"
-	"github.com/libdns/akamai/internal/fakeedgedns"
+	"github.com/glennpratt/libdns-akamai"
+	"github.com/glennpratt/libdns-akamai/internal/fakeedgedns"
 	"github.com/libdns/libdns/libdnstest"
 )
 

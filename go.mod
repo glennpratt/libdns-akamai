@@ -1,4 +1,4 @@
-module github.com/libdns/akamai
+module github.com/glennpratt/libdns-akamai
 
 go 1.26.0
 

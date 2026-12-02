@@ -1,11 +1,11 @@
-module github.com/libdns/akamai/libdnstest
+module github.com/glennpratt/libdns-akamai/libdnstest
 
 go 1.26.0
 
-replace github.com/libdns/akamai => ../
+replace github.com/glennpratt/libdns-akamai => ../
 
 require (
-	github.com/libdns/akamai v0.0.0
+	github.com/glennpratt/libdns-akamai v0.0.0
 	github.com/libdns/libdns v1.2.0-alpha.1.0.20260625195721-43599001f01c
 )
 

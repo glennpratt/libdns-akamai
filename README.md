@@ -1,5 +1,9 @@
 # Akamai Edge DNS for [`libdns`](https://github.com/libdns/libdns)
 
+```bash
+go get github.com/glennpratt/libdns-akamai
+```
+
 This package implements the [libdns interfaces](https://pkg.go.dev/github.com/libdns/libdns)
 for [Akamai Edge DNS](https://techdocs.akamai.com/edge-dns/docs), using Akamai's
 official [`AkamaiOPEN-edgegrid-golang`](https://github.com/akamai/AkamaiOPEN-edgegrid-golang) v15 client.
@@ -61,7 +65,7 @@ values. Each value maps to one libdns record, and writes are applied to whole re
 ## Using it with external-dns
 
 external-dns no longer ships an in-tree Akamai provider (removed in v0.22.0). This module can be used
-through the libdns webhook ([orbit-online/external-dns-libdns-webhook](https://github.com/orbit-online/external-dns-libdns-webhook))
+through the libdns webhook ([project0/external-dns-libdns-webhook](https://github.com/project0/external-dns-libdns-webhook))
 as provider `akamai`. Because the provider falls back to `AKAMAI_*` environment variables, the
 webhook container only needs those variables (from a Secret) plus `--provider.name=akamai` and
 `--provider.zones=example.com`.

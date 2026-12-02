@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/libdns/akamai/internal/fakeedgedns"
+	"github.com/glennpratt/libdns-akamai/internal/fakeedgedns"
 	"github.com/libdns/libdns"
 )
 
