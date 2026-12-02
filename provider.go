@@ -58,18 +58,24 @@ import (
 type Provider struct {
 	// Host is the EdgeGrid API hostname, e.g.
 	// "akab-xxxxxxxxxxxxxxxx-xxxxxxxxxxxxxxxx.luna.akamaiapis.net".
-	Host         string `json:"host,omitempty"`
-	ClientToken  string `json:"client_token,omitempty"`
+	Host string `json:"host,omitempty"`
+	// ClientToken is the EdgeGrid API client token.
+	ClientToken string `json:"client_token,omitempty"`
+	// ClientSecret is the EdgeGrid API client secret.
 	ClientSecret string `json:"client_secret,omitempty"`
-	AccessToken  string `json:"access_token,omitempty"`
-	// AccountKey optionally selects another account with an API client
-	// that has account-switching rights.
+	// AccessToken is the EdgeGrid API access token.
+	AccessToken string `json:"access_token,omitempty"`
+	// AccountKey optionally selects another account, for API clients
+	// with account-switching rights.
 	AccountKey string `json:"account_key,omitempty"`
 
-	// EdgercPath and EdgercSection locate an .edgerc file to load
-	// credentials from when they are not set above. EdgercSection
-	// defaults to "default".
-	EdgercPath    string `json:"edgerc_path,omitempty"`
+	// EdgercPath is an optional .edgerc file to load credentials from
+	// when they are not set above and not in AKAMAI_* environment
+	// variables.
+	EdgercPath string `json:"edgerc_path,omitempty"`
+	// EdgercSection is the .edgerc section, and the AKAMAI_{SECTION}_*
+	// environment variable prefix, to load credentials from. Defaults to
+	// "default" (plain AKAMAI_* variables).
 	EdgercSection string `json:"edgerc_section,omitempty"`
 
 	// ContractIDs optionally limits ListZones to these contracts.
