@@ -70,16 +70,27 @@ as provider `akamai`. Because the provider falls back to `AKAMAI_*` environment 
 webhook container only needs those variables (from a Secret) plus `--provider.name=akamai` and
 `--provider.zones=example.com`.
 
-## Testing
+## Development
+
+Dependencies are managed with [Nix](https://nixos.org): the flake pins Go,
+gopls and golangci-lint. `nix develop` (or `direnv allow`, via `.envrc`) gives
+a shell with them, with `GOTOOLCHAIN=local` so `go` never downloads another
+toolchain.
 
 ```bash
-go test ./...                     # unit tests against an in-memory fake Edge DNS API
-(cd libdnstest && go test ./...)  # libdns provider test suite against the same fake
+nix flake check                   # unit tests and the libdns test suite, in the Nix sandbox
+nix develop -c go test ./...      # unit tests against an in-memory fake Edge DNS API
+nix develop -c golangci-lint run ./...
 ```
+
+The checks build the Go modules with `buildGoModule`, so after changing
+`go.mod`/`go.sum` (or `libdnstest/go.mod`/`go.sum`) update the matching
+`vendorHash` in `flake.nix`: set it to `pkgs.lib.fakeHash`, run
+`nix flake check`, and copy the hash from the error.
 
 To run the libdns test suite against a real zone, set `AKAMAI_TEST_ZONE` (for example
 `test.example.com.`) and EdgeGrid credentials (`AKAMAI_HOST`, `AKAMAI_CLIENT_TOKEN`,
-`AKAMAI_CLIENT_SECRET`, `AKAMAI_ACCESS_TOKEN`), then run the suite in `libdnstest/`. It creates and
+`AKAMAI_CLIENT_SECRET`, `AKAMAI_ACCESS_TOKEN`), then run `go test ./...` in `libdnstest/`. It creates and
 deletes records named `test-*` in that zone. Use a dedicated test zone.
 
 The fake does not reproduce how the real API rewrites rdata (for example TXT escaping, or
